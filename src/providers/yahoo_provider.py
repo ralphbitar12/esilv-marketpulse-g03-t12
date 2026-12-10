@@ -32,15 +32,17 @@ def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
         volume_val = row["Volume"]
         volume_int = int(volume_val) if volume_val == volume_val else 0
 
-        rows.append({
-            "date": date_str,
-            "ticker": canonical_ticker,
-            "open": float(row["Open"]),
-            "high": float(row["High"]),
-            "low": float(row["Low"]),
-            "close": float(row["Close"]),
-            "volume": volume_int,
-        })
+        rows.append(
+            {
+                "date": date_str,
+                "ticker": canonical_ticker,
+                "open": float(row["Open"]),
+                "high": float(row["High"]),
+                "low": float(row["Low"]),
+                "close": float(row["Close"]),
+                "volume": volume_int,
+            }
+        )
 
     rows.sort(key=lambda r: r["date"])
     return rows

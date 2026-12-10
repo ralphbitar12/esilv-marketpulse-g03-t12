@@ -1,20 +1,18 @@
-from pathlib import Path
 import csv
 import json
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
+    calculate_period_return,
     calculate_relative_performance,
 )
-from src.providers.yahoo_provider import fetch_yahoo_prices
 from src.providers.bloomberg_provider import fetch_bloomberg_prices, provider_label
-
-
+from src.providers.yahoo_provider import fetch_yahoo_prices
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 
@@ -166,8 +164,12 @@ def main():
     print()
 
     print("Base 100")
-    print(f"{instrument['ticker']}  : {instrument_base_100[0]['value']:.2f} -> {instrument_base_100[-1]['value']:.2f}")
-    print(f"{benchmark['ticker']} : {benchmark_base_100[0]['value']:.2f} -> {benchmark_base_100[-1]['value']:.2f}")
+    instrument_start = instrument_base_100[0]["value"]
+    instrument_end = instrument_base_100[-1]["value"]
+    benchmark_start = benchmark_base_100[0]["value"]
+    benchmark_end = benchmark_base_100[-1]["value"]
+    print(f"{instrument['ticker']}  : {instrument_start:.2f} -> {instrument_end:.2f}")
+    print(f"{benchmark['ticker']} : {benchmark_start:.2f} -> {benchmark_end:.2f}")
 
 
 if __name__ == "__main__":
